@@ -1,0 +1,84 @@
+
+{
+    "name": "codelens-ai",
+    "displayName": "CodeLens AI",
+    "description": "AI-powered Python performance analysis, code optimization and benchmarking.",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.138.0"
+    },
+    "categories": [
+        "Other",
+        "Programming Languages",
+        "Machine Learning"
+    ],
+    "activationEvents": [
+        "onLanguage:python"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "codelens-ai.analyze",
+                "title": "CodeLens AI: Analyze Performance"
+            },
+            {
+                "command": "codelens-ai.clear",
+                "title": "CodeLens AI: Clear Analysis"
+            },
+            {
+                "command": "codelens-ai.setApiKey",
+                "title": "CodeLens AI: Set Gemini API Key"
+            },
+            {
+                "command": "codelens-ai.optimize",
+                "title": "CodeLens AI: Optimize with AI"
+            },
+            {
+                "command": "codelens-ai.benchmark",
+                "title": "CodeLens AI: Run Benchmark"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "codelens-ai.analyze",
+                    "when": "editorLangId == python",
+                    "group": "navigation"
+                },
+                {
+                    "command": "codelens-ai.optimize",
+                    "when": "editorLangId == python",
+                    "group": "navigation"
+                },
+                {
+                    "command": "codelens-ai.benchmark",
+                    "when": "editorLangId == python",
+                    "group": "navigation"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile",
+        "lint": "eslint src",
+        "test": "vscode-test"
+    },
+    "devDependencies": {
+        "@types/vscode": "1.138.0",
+        "@types/mocha": "*",
+        "@types/node": "*",
+        "@typescript-eslint/eslint-plugin": "^8.0.0",
+        "@typescript-eslint/parser": "^8.0.0",
+        "eslint": "^9.0.0",
+        "typescript": "*",
+        "@vscode/test-cli": "*",
+        "@vscode/test-electron": "*"
+    },
+    "dependencies": {
+        "@google/genai": "*"
+    }
+}
